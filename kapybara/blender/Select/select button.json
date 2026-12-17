@@ -16,7 +16,7 @@
       "type": "NODES",
       "name": "tolerance",
       "show_in_editmode": false,
-      "node_group": "<bpy.types.GeometryNodeTree>Tolerance",
+      "node_group": "<bpy.types.GeometryNodeTree>Tolerance_axial",
       "node_values": {
         "X": -0.2,
         "Y": -0.2
