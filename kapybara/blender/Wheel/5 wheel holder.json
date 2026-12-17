@@ -38,6 +38,16 @@
         "Depth": 1.0,
         "Offset": [0.0, 0.0, 3.38]
       }
+    },
+    {
+      "type": "NODES",
+      "name": "print bed",
+      "show_viewport": false,
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Rotation": [0.0, 90.0, 0.0]
+      }
     }
   ],
   "vertices": [

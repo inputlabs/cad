@@ -69,7 +69,7 @@
     {
       "name": "Group Output",
       "bl_idname": "NodeGroupOutput",
-      "location": [560.153, -5.414],
+      "location": [740.368, -0.237],
       "mute": false,
       "is_active_output": true,
       "inputs": {},
@@ -78,7 +78,7 @@
     {
       "name": "Quadrilateral",
       "bl_idname": "GeometryNodeCurvePrimitiveQuadrilateral",
-      "location": [75.119, 114.46],
+      "location": [-27.492, 148.973],
       "mute": false,
       "mode": "RECTANGLE",
       "inputs": {
@@ -97,10 +97,34 @@
     {
       "name": "__CSG",
       "bl_idname": "GeometryNodeGroup",
-      "location": [348.254, 7.174],
+      "location": [528.469, 12.351],
       "mute": false,
       "node_tree": "<bpy.types.GeometryNodeTree>__CSG",
       "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Curve to Mesh",
+      "bl_idname": "GeometryNodeCurveToMesh",
+      "location": [332.101, 178.32],
+      "mute": false,
+      "inputs": {
+        "Scale": 1.0,
+        "Fill Caps": true
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Curve Line",
+      "bl_idname": "GeometryNodeCurvePrimitiveLine",
+      "location": [145.739, 240.875],
+      "mute": false,
+      "mode": "DIRECTION",
+      "inputs": {
+        "Start": [0.0, 0.0, 0.0],
+        "End": [0.0, 0.0, 1.0],
+        "Direction": [0.0, 0.0, 1.0]
+      },
       "outputs": {}
     }
   ],
@@ -122,12 +146,6 @@
       "to_node": "Group Output",
       "from_socket": 0,
       "to_socket": 0
-    },
-    {
-      "from_node": "Quadrilateral",
-      "to_node": "__CSG",
-      "from_socket": 0,
-      "to_socket": 1
     },
     {
       "from_node": "Group Input",
@@ -164,6 +182,30 @@
       "to_node": "__CSG",
       "from_socket": 5,
       "to_socket": 4
+    },
+    {
+      "from_node": "Curve Line",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Curve to Mesh",
+      "to_node": "__CSG",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Quadrilateral",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Curve Line",
+      "from_socket": 3,
+      "to_socket": 3
     }
   ]
 }

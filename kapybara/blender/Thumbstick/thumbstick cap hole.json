@@ -1,0 +1,76 @@
+{
+  "type": "MESH",
+  "location": [-9.0, 20.0, 9.85],
+  "rotation": [0.0, 0.0, -0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "drivers": [
+    {
+      "expression": "depth",
+      "data_path": "modifiers[\"CSG_cuboid\"].properties.inputs.Socket_4.value",
+      "variables": {
+        "depth": {
+          "object": "<_bpy_types.Object>thumbstick cap hole",
+          "data_path": "modifiers[\"CSG_cylinder\"].properties.inputs.Socket_4.value"
+        }
+      }
+    },
+    {
+      "expression": "(3.8 + tolerance) / 2",
+      "data_path": "modifiers[\"CSG_cylinder\"].properties.inputs.Socket_3.value",
+      "variables": {
+        "tolerance": {
+          "object": "<_bpy_types.Object>thumbstick cap hole",
+          "data_path": "modifiers[\"var tolerance\"].properties.inputs.Socket_2.value"
+        }
+      }
+    },
+    {
+      "expression": "3.0 + tolerance",
+      "data_path": "modifiers[\"CSG_cuboid\"].properties.inputs.Socket_3.value",
+      "variables": {
+        "tolerance": {
+          "object": "<_bpy_types.Object>thumbstick cap hole",
+          "data_path": "modifiers[\"var tolerance\"].properties.inputs.Socket_2.value"
+        }
+      }
+    }
+  ],
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "var tolerance",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Variable",
+      "node_values": {
+        "Variable": 0.05
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "CSG_cylinder",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 128,
+        "Radius": 1.925,
+        "Depth": 7.0
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "CSG_cuboid",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 5.0,
+        "Height": 3.05,
+        "Depth": 7.0,
+        "Bool mode": 3
+      }
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

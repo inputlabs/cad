@@ -69,7 +69,7 @@
     {
       "name": "Group Output",
       "bl_idname": "NodeGroupOutput",
-      "location": [218.637, 161.083],
+      "location": [483.509, 164.369],
       "mute": false,
       "is_active_output": true,
       "inputs": {},
@@ -78,7 +78,7 @@
     {
       "name": "Curve Circle",
       "bl_idname": "GeometryNodeCurvePrimitiveCircle",
-      "location": [-218.229, 270.787],
+      "location": [-264.199, 367.166],
       "mute": false,
       "mode": "RADIUS",
       "inputs": {
@@ -93,10 +93,34 @@
     {
       "name": "Group",
       "bl_idname": "GeometryNodeGroup",
-      "location": [18.931, 170.196],
+      "location": [283.803, 173.482],
       "mute": false,
       "node_tree": "<bpy.types.GeometryNodeTree>__CSG",
       "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Curve to Mesh",
+      "bl_idname": "GeometryNodeCurveToMesh",
+      "location": [83.984, 374.711],
+      "mute": false,
+      "inputs": {
+        "Scale": 1.0,
+        "Fill Caps": true
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Curve Line",
+      "bl_idname": "GeometryNodeCurvePrimitiveLine",
+      "location": [-102.378, 437.267],
+      "mute": false,
+      "mode": "DIRECTION",
+      "inputs": {
+        "Start": [0.0, 0.0, 0.0],
+        "End": [0.0, 0.0, 1.0],
+        "Direction": [0.0, 0.0, 1.0]
+      },
       "outputs": {}
     }
   ],
@@ -112,12 +136,6 @@
       "to_node": "Curve Circle",
       "from_socket": 2,
       "to_socket": 4
-    },
-    {
-      "from_node": "Curve Circle",
-      "to_node": "Group",
-      "from_socket": 0,
-      "to_socket": 1
     },
     {
       "from_node": "Group Input",
@@ -160,6 +178,30 @@
       "to_node": "Group Output",
       "from_socket": 0,
       "to_socket": 0
+    },
+    {
+      "from_node": "Curve Line",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Curve Circle",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Curve to Mesh",
+      "to_node": "Group",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Curve Line",
+      "from_socket": 3,
+      "to_socket": 3
     }
   ]
 }

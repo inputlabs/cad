@@ -75,7 +75,7 @@
     {
       "name": "Group Output",
       "bl_idname": "NodeGroupOutput",
-      "location": [218.637, 161.083],
+      "location": [582.079, 150.451],
       "mute": false,
       "is_active_output": true,
       "inputs": {},
@@ -84,7 +84,7 @@
     {
       "name": "Group",
       "bl_idname": "GeometryNodeGroup",
-      "location": [18.931, 170.196],
+      "location": [382.373, 159.564],
       "mute": false,
       "node_tree": "<bpy.types.GeometryNodeTree>__CSG",
       "inputs": {},
@@ -101,6 +101,30 @@
       "outputs": {
         "Outer Points": false
       }
+    },
+    {
+      "name": "Curve to Mesh",
+      "bl_idname": "GeometryNodeCurveToMesh",
+      "location": [154.985, 323.877],
+      "mute": false,
+      "inputs": {
+        "Scale": 1.0,
+        "Fill Caps": true
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Curve Line",
+      "bl_idname": "GeometryNodeCurvePrimitiveLine",
+      "location": [-31.376, 386.432],
+      "mute": false,
+      "mode": "DIRECTION",
+      "inputs": {
+        "Start": [0.0, 0.0, 0.0],
+        "End": [0.0, 0.0, 1.0],
+        "Direction": [0.0, 0.0, 1.0]
+      },
+      "outputs": {}
     }
   ],
   "links": [
@@ -165,10 +189,28 @@
       "to_socket": 0
     },
     {
+      "from_node": "Curve Line",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
       "from_node": "Star",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Curve to Mesh",
       "to_node": "Group",
       "from_socket": 0,
       "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Curve Line",
+      "from_socket": 4,
+      "to_socket": 3
     }
   ]
 }
