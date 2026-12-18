@@ -1,0 +1,19 @@
+[project]
+name = "kapybara"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Input Labs", email = "contact@inputlabs.io" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "bpy==5.2.6",
+    "scene-as-json",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+scene-as-json = { path = "../scripts", editable = false }
