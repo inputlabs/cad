@@ -4,6 +4,7 @@
   "rotation": [-23.594, 0.0, -0.0],
   "scale": [1.313, 1.313, 1.313],
   "hide_viewport": true,
+  "hide_render": true,
   "modifiers": [
     {
       "type": "NODES",

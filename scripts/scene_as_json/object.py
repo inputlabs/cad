@@ -44,6 +44,7 @@ def serialize_object(log, obj):
     data.rotation = [round(math.degrees(x), 3) for x in obj.rotation_euler]
     data.scale = obj.scale.to_tuple(3)
     data.hide_viewport = obj.hide_get()
+    data.hide_render = obj.hide_render
     if obj.type == 'MESH':
         # Drivers.
         if obj.animation_data:
@@ -117,6 +118,8 @@ def create_object(log, folder, path, data):
     obj.rotation_euler = [math.radians(deg) for deg in data.rotation]
     obj.scale = data.scale
     obj.hide_set(data.hide_viewport)
+    if hasattr(data, 'hide_render'):
+        obj.hide_render = data.hide_render
 
 def create_mesh_attribute(mesh, name, domain, values):
     attr = mesh.attributes.get(name) or mesh.attributes.new(name=name, type='FLOAT', domain=domain)

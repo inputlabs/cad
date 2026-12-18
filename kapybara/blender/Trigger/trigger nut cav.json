@@ -4,6 +4,7 @@
   "rotation": [0.0, 0.0, 0.0],
   "scale": [1.33, 1.443, 1.085],
   "hide_viewport": true,
+  "hide_render": true,
   "modifiers": [
     {
       "type": "SOLIDIFY",

@@ -4,6 +4,7 @@
   "rotation": [-35.0, 0.0, -0.0],
   "scale": [25.0, 50.0, 50.0],
   "hide_viewport": true,
+  "hide_render": true,
   "modifiers": [],
   "vertices": [
     [-1.0, -1.0, -1.0],
