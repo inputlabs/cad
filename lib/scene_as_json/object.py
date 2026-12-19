@@ -1,4 +1,7 @@
+import ctypes
 import math
+import os
+import sys
 import mathutils
 import json
 from pathlib import Path
@@ -269,9 +272,17 @@ def mesh_to_gltf(log, obj, filepath):
     obj.hide_set(was_hidden)
     deselect_all_objects()
 
+def _preload_draco():
+    if sys.platform != 'darwin':
+        return
+    libdraco = Path(bpy.utils.resource_path('LOCAL')).parent / 'lib' / 'libdraco.dylib'
+    if libdraco.exists():
+        ctypes.CDLL(str(libdraco), mode=os.RTLD_GLOBAL)
+
 def gltf_to_mesh(log, filepath, name):
     # Import.
     log(f'gltf_to_mesh {filepath}', 1)
+    _preload_draco()
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(filepath))
     new_objects = set(bpy.data.objects) - before

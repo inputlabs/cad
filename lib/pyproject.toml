@@ -1,7 +1,6 @@
 [project]
 name = "scene-as-json"
-version = "1.0.0"
-description = "Import/export Blender projects as nested JSON files"
+version = "0.0.0"
 requires-python = ">=3.13"
 
 [build-system]

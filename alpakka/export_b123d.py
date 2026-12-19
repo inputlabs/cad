@@ -1,8 +1,23 @@
+# /// script
+# requires-python = "==3.11.*"
+# dependencies = [
+#     "build123d==0.9.1",
+#     "ocpsvg==0.5.0",
+#     "py-lib3mf==2.3.1",
+# ]
+#
+# [tool.uv.sources]
+# build123d = { git = "https://github.com/gumyr/build123d", tag = "v0.9.1" }
+# ///
+
+from pathlib import Path
+import shutil
 from build123d import Axis, Plane, Compound, Location, export_stl, export_step
 
 # Import parts.
 import sys
-sys.path.insert(1, './alpakka/build123d')
+REPO_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(1, str(REPO_DIR / 'alpakka' / 'build123d'))
 from button_dpad import button_dpad
 from button_abxy import button_abxy
 from button_select import button_select
@@ -15,13 +30,20 @@ from cover import cover
 from hexagon import chex
 from dongle_case import dongle_case
 
-STL_DIR = 'alpakka/stl/'
-STEP_DIR = 'alpakka/step/'
+RELEASE_DIR = REPO_DIR / 'release' / 'alpakka'
+STL_DIR = RELEASE_DIR / 'stl'
+STEP_DIR = RELEASE_DIR / 'step'
+if STEP_DIR.exists():
+    shutil.rmtree(STEP_DIR)
+(STL_DIR / 'variants').mkdir(parents=True, exist_ok=True)
+(STEP_DIR / 'variants').mkdir(parents=True, exist_ok=True)
 
 def export(obj, filename, subdir=''):
     print(f'Exporting {subdir}{filename}')
-    export_stl(obj, STL_DIR + subdir + filename + '.stl')
-    export_step(obj, STEP_DIR + subdir + filename + '.step')
+    stl_path = STL_DIR / subdir / f'{filename}.stl'
+    stl_path.unlink(missing_ok=True)
+    export_stl(obj, str(stl_path))
+    export_step(obj, str(STEP_DIR / subdir / f'{filename}.step'))
 
 # Buttons.
 export(button_abxy.part, '007mm_abxy_4x')
