@@ -19,7 +19,7 @@ class Log:
 
 
 class SceneAsJsonExport(Operator, Log):
-    bl_idname = "project.save_folder"
+    bl_idname = "scene_as_json.export_scene"
     bl_label = "Scene to JSON folder"
     directory: StringProperty(subtype='DIR_PATH', name="Target Directory")
 
@@ -38,7 +38,7 @@ class SceneAsJsonExport(Operator, Log):
 
 
 class SceneAsJsonImport(Operator, Log):
-    bl_idname = "project.load_folder"
+    bl_idname = "scene_as_json.import_scene"
     bl_label = "Scene from JSON folder"
     directory: StringProperty(subtype='DIR_PATH', name="Source Directory")
 
