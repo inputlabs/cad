@@ -9,6 +9,7 @@
     {
       "type": "NODES",
       "name": "cut",
+      "show_in_editmode": false,
       "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
       "node_values": {
         "Width": 100.0,
@@ -20,7 +21,6 @@
     {
       "type": "BOOLEAN",
       "name": "body",
-      "show_render": false,
       "object": "<_bpy_types.Object>Body",
       "operation": "INTERSECT",
       "solver": "MANIFOLD"
