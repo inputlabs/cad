@@ -275,6 +275,7 @@ def mesh_to_gltf(log, obj, filepath):
 def _preload_draco():
     if sys.platform != 'darwin':
         return
+    # Fix for Draco compression library import on MacOS.
     libdraco = Path(bpy.utils.resource_path('LOCAL')).parent / 'lib' / 'libdraco.dylib'
     if libdraco.exists():
         ctypes.CDLL(str(libdraco), mode=os.RTLD_GLOBAL)
