@@ -43,12 +43,10 @@ jobs:
           ${GITHUB_SHA}
 
           Checksums:
-          \$ shasum alpakka_blender${SUFFIX}.zip
-          $(shasum "alpakka_blender${SUFFIX}.zip" | head -c 40)
-          \$ shasum alpakka_stl${SUFFIX}.zip
-          $(shasum "alpakka_stl${SUFFIX}.zip" | head -c 40)
-          \$ shasum alpakka_step${SUFFIX}.zip
-          $(shasum "alpakka_step${SUFFIX}.zip" | head -c 40)
+          \$ shasum -a 256 <filename>
+          $(shasum -a 256 "alpakka_blender${SUFFIX}.zip" | head -c 32) alpakka_blender${SUFFIX}.zip
+          $(shasum -a 256 "alpakka_stl${SUFFIX}.zip" | head -c 32) alpakka_stl${SUFFIX}.zip
+          $(shasum -a 256 "alpakka_step${SUFFIX}.zip" | head -c 32) alpakka_step${SUFFIX}.zip
 
           Job:
           ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}

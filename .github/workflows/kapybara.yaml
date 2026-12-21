@@ -42,10 +42,9 @@ jobs:
           ${GITHUB_SHA}
 
           Checksums:
-          \$ shasum kapybara_stl${SUFFIX}.zip
-          $(shasum "kapybara_stl${SUFFIX}.zip" | head -c 40)
-          \$ shasum "scene_as_json_(blender_addon).zip"
-          $(shasum "scene_as_json_(blender_addon).zip" | head -c 40)
+          \$ shasum -a 256 <filename>
+          $(shasum -a 256 "kapybara_stl${SUFFIX}.zip" | head -c 32) kapybara_stl${SUFFIX}.zip
+          $(shasum -a 256 "scene_as_json_(blender_addon).zip" | head -c 32) scene_as_json_(blender_addon).zip
 
           Job:
           ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
