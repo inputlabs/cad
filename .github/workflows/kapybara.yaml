@@ -26,8 +26,9 @@ jobs:
           echo "SUFFIX=${SUFFIX}" >> "${GITHUB_ENV}"
 
           uv run kapybara/export.py
+          uv run kapybara/addon.py
           (cd release/kapybara && zip -r "${GITHUB_WORKSPACE}/kapybara_stl${SUFFIX}.zip" .)
-          git archive --format=zip -o "${GITHUB_WORKSPACE}/scene_as_json_(blender_addon).zip" HEAD:lib/scene_as_json
+          mv "release/scene_as_json_(blender_addon).zip" "${GITHUB_WORKSPACE}/scene_as_json_(blender_addon).zip"
 
           cat <<EOF > metadata.txt
           ============================
