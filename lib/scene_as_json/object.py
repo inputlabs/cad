@@ -1,7 +1,4 @@
-import ctypes
 import math
-import os
-import sys
 import mathutils
 import json
 from pathlib import Path
@@ -105,8 +102,8 @@ def create_object(log, folder, path, data):
             create_mesh_attribute(mesh, 'crease_edge', 'EDGE', data.crease_edge)
         if hasattr(data, 'bevel_weight_edge'):
             create_mesh_attribute(mesh, 'bevel_weight_edge', 'EDGE', data.bevel_weight_edge)
-        # Import from binary.
-        if hasattr(data, 'export_mesh'):
+        # Skip GLB reference meshes in standalone bpy (only needed in real Blender).
+        if hasattr(data, 'export_mesh') and bpy.app.binary_path:
             glb_path = folder / '_big_mesh' / f'{name}.glb'
             mesh = gltf_to_mesh(log, glb_path, name)
         mesh.update()
@@ -272,18 +269,9 @@ def mesh_to_gltf(log, obj, filepath):
     obj.hide_set(was_hidden)
     deselect_all_objects()
 
-def _preload_draco():
-    if sys.platform != 'darwin':
-        return
-    # Fix for Draco compression library import on MacOS.
-    libdraco = Path(bpy.utils.resource_path('LOCAL')).parent / 'lib' / 'libdraco.dylib'
-    if libdraco.exists():
-        ctypes.CDLL(str(libdraco), mode=os.RTLD_GLOBAL)
-
 def gltf_to_mesh(log, filepath, name):
     # Import.
     log(f'gltf_to_mesh {filepath}', 1)
-    _preload_draco()
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(filepath))
     new_objects = set(bpy.data.objects) - before
