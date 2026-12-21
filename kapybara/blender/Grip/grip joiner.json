@@ -1,0 +1,36 @@
+{
+  "type": "MESH",
+  "location": [0.0, 0.77, 6.904],
+  "rotation": [-35.0, 0.0, -0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "hide_render": true,
+  "modifiers": [
+    {
+      "type": "BOOLEAN",
+      "name": "Boolean",
+      "show_in_editmode": true,
+      "object": "<_bpy_types.Object>grip joiner hole",
+      "operation": "UNION",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "DISPLACE",
+      "name": "Tolerance",
+      "mid_level": 0.0,
+      "strength": -0.2
+    },
+    {
+      "type": "NODES",
+      "name": "Tolerance X",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Tolerance_axial",
+      "node_values": {
+        "X": -0.2
+      }
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

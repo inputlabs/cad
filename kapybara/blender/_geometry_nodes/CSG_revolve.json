@@ -1,0 +1,207 @@
+{
+  "bl_idname": "GeometryNodeTree",
+  "interface": [
+    {
+      "name": "Geometry",
+      "in_out": "OUTPUT",
+      "socket_type": "NodeSocketGeometry",
+      "subtype": null
+    },
+    {
+      "name": "Geometry",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketGeometry",
+      "subtype": null
+    },
+    {
+      "name": "Revolve sides",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketInt",
+      "subtype": "NONE"
+    },
+    {
+      "name": "Depth",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "subtype": "NONE"
+    },
+    {
+      "name": "Offset",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "subtype": "NONE"
+    },
+    {
+      "name": "Rotate",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketRotation",
+      "subtype": null
+    },
+    {
+      "name": "Center",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "subtype": "NONE",
+      "default_value": 1.0
+    },
+    {
+      "name": "Bool mode",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketInt",
+      "subtype": "NONE"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Group Input",
+      "bl_idname": "NodeGroupInput",
+      "location": [-474.228, 165.371],
+      "mute": false,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Group Output",
+      "bl_idname": "NodeGroupOutput",
+      "location": [542.038, 181.015],
+      "mute": false,
+      "is_active_output": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Curve Circle",
+      "bl_idname": "GeometryNodeCurvePrimitiveCircle",
+      "location": [-66.642, 339.185],
+      "mute": false,
+      "mode": "RADIUS",
+      "inputs": {
+        "Point 1": [-1.0, 0.0, 0.0],
+        "Point 2": [0.0, 1.0, 0.0],
+        "Point 3": [1.0, 0.0, 0.0],
+        "Radius": 0.001
+      },
+      "outputs": {
+        "Center": [0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "name": "Group",
+      "bl_idname": "GeometryNodeGroup",
+      "location": [342.332, 190.128],
+      "mute": false,
+      "node_tree": "<bpy.types.GeometryNodeTree>__CSG",
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Curve to Mesh",
+      "bl_idname": "GeometryNodeCurveToMesh",
+      "location": [121.402, 356.452],
+      "mute": false,
+      "inputs": {
+        "Scale": 1.0,
+        "Fill Caps": true
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Mesh to Curve",
+      "bl_idname": "GeometryNodeMeshToCurve",
+      "location": [-79.905, 531.279],
+      "mute": false,
+      "mode": "EDGES",
+      "inputs": {
+        "Selection": true
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Transform Geometry",
+      "bl_idname": "GeometryNodeTransform",
+      "location": [-285.554, 573.682],
+      "mute": false,
+      "inputs": {
+        "Mode": "Components",
+        "Translation": [0.0, 0.0, 0.0],
+        "Rotation": [1.570796, 0.0, 0.0],
+        "Scale": [1.0, 1.0, 1.0]
+      },
+      "outputs": {}
+    }
+  ],
+  "links": [
+    {
+      "from_node": "Group Input",
+      "to_node": "Curve Circle",
+      "from_socket": 1,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group",
+      "from_socket": 2,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group",
+      "from_socket": 5,
+      "to_socket": 5
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group",
+      "from_socket": 3,
+      "to_socket": 3
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group",
+      "from_socket": 4,
+      "to_socket": 4
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group",
+      "from_socket": 6,
+      "to_socket": 6
+    },
+    {
+      "from_node": "Group",
+      "to_node": "Group Output",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Curve to Mesh",
+      "to_node": "Group",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Curve Circle",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Mesh to Curve",
+      "to_node": "Curve to Mesh",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Transform Geometry",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Transform Geometry",
+      "to_node": "Mesh to Curve",
+      "from_socket": 0,
+      "to_socket": 0
+    }
+  ]
+}

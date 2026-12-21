@@ -1,7 +1,7 @@
 name: Kapybara CAD release
 
 on:
-  workflow_dispatch:  # Manual trigger on UI.
+  workflow_dispatch:
 
 jobs:
   build:
@@ -13,32 +13,24 @@ jobs:
         with:
           lfs: true
 
-      - name: Install Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'  # Matched for BPY module.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
 
-      - name: Install Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.13'  # Matched for Build123d module.
-
-      - name: Dependencies
+      - name: Export & Package
         run: |
-          python3.11 -m pip install bpy==4.5.3
-          python3.13 -m pip install git+https://github.com/gumyr/build123d@v0.9.1
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            SUFFIX="_${GITHUB_REF_NAME}"
+          else
+            SUFFIX=""
+          fi
+          echo "SUFFIX=${SUFFIX}" >> "${GITHUB_ENV}"
 
-      - name: Build
-        run: |
-          VERSION=$(echo ${GITHUB_REF} | sed 's|refs/tags/||; s|kapybara-||; s|refs/heads/||; s|[.-]|_|g')
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-          echo "VERSION=$VERSION"
+          uv run kapybara/export.py
+          uv run kapybara/addon.py
+          (cd release/kapybara && zip -r "${GITHUB_WORKSPACE}/kapybara_stl${SUFFIX}.zip" .)
+          mv "release/scene_as_json_(blender_addon).zip" "${GITHUB_WORKSPACE}/scene_as_json_(blender_addon).zip"
 
-          make kapybara_release
-          mv kapybara/release/kapybara_blender.zip  kapybara_blender_${VERSION}.zip
-          mv kapybara/release/kapybara_stl.zip      kapybara_stl_${VERSION}.zip
-
-          echo -e "\
+          cat <<EOF > metadata.txt
           ============================
           This CAD build was automated
           ============================
@@ -50,21 +42,20 @@ jobs:
           ${GITHUB_SHA}
 
           Checksums:
-          \$ shasum kapybara_blender_${VERSION}.zip
-          $(cat kapybara_blender_${VERSION}.zip | shasum | head -c 40)
-          \$ shasum kapybara_stl_${VERSION}.zip
-          $(cat kapybara_stl_${VERSION}.zip | shasum | head -c 40)
+          \$ shasum kapybara_stl${SUFFIX}.zip
+          $(shasum "kapybara_stl${SUFFIX}.zip" | head -c 40)
+          \$ shasum "scene_as_json_(blender_addon).zip"
+          $(shasum "scene_as_json_(blender_addon).zip" | head -c 40)
 
           Job:
           ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
-          " > metadata.txt
+          EOF
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: kapybara_cad
           path: |
-            kapybara_blender_${{env.VERSION}}.zip
-            kapybara_stl_${{env.VERSION}}.zip
+            kapybara_stl${{ env.SUFFIX }}.zip
+            scene_as_json_(blender_addon).zip
             metadata.txt
-

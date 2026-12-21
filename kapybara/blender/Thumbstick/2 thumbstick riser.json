@@ -1,0 +1,113 @@
+{
+  "type": "MESH",
+  "location": [0.0, 19.0, 0.0],
+  "rotation": [0.0, 0.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": false,
+  "hide_render": false,
+  "modifiers": [
+    {
+      "type": "SOLIDIFY",
+      "name": "Solidify",
+      "show_in_editmode": false,
+      "thickness": 10.0
+    },
+    {
+      "type": "NODES",
+      "name": "cut top",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 50.0,
+        "Height": 50.0,
+        "Depth": 50.0,
+        "Offset": [0.0, 0.0, 5.4],
+        "Rotate": [-23.0, 0.0, 0.0],
+        "Bool mode": 1
+      }
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "cut cable",
+      "object": "<_bpy_types.Object>thumbstick riser cable cav",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "NODES",
+      "name": "peg top",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 32,
+        "Radius": 0.8,
+        "Depth": 2.0,
+        "Offset": [-9.0, -8.499999, 8.999999],
+        "Rotate": [-23.0, 0.0, 0.0],
+        "Center": 0.0,
+        "Bool mode": 1
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "peg bottom",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 32,
+        "Radius": 0.8,
+        "Depth": 2.0,
+        "Offset": [-9.0, 8.410001, 1.779999],
+        "Rotate": [-23.0, 0.0, 0.0],
+        "Center": 0.0,
+        "Bool mode": 1
+      }
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "bolt hole",
+      "object": "<_bpy_types.Object>thumbstick riser bolt hole",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "nut cav",
+      "object": "<_bpy_types.Object>thumbstick riser nut cav"
+    },
+    {
+      "type": "NODES",
+      "name": "Mirror_manifold",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Mirror_manifold",
+      "node_values": {
+        "X": true
+      }
+    }
+  ],
+  "vertices": [
+    [-16.0, -9.9, 0.0],
+    [-7.0, -9.9, 0.0],
+    [-16.0, 7.0, 0.0],
+    [-11.0, -9.9, 0.0],
+    [-2.2, -9.9, 0.0],
+    [-2.2, 7.0, 0.0],
+    [-2.2, -3.5, -0.0],
+    [0.0, -9.9, 0.0],
+    [0.0, -3.5, -0.0]
+  ],
+  "edges": [
+    [3, 1],
+    [2, 0],
+    [0, 3],
+    [6, 5],
+    [4, 1],
+    [4, 6],
+    [7, 8],
+    [7, 4],
+    [6, 8],
+    [5, 2]
+  ],
+  "polygons": [
+    [3, 0, 2, 5, 6, 4, 1],
+    [4, 6, 8, 7]
+  ]
+}

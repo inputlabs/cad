@@ -1,0 +1,95 @@
+{
+  "type": "MESH",
+  "location": [-9.0, 20.0, 9.85],
+  "rotation": [0.0, 0.0, -0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": false,
+  "hide_render": false,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "CSG_revolve",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_revolve",
+      "node_values": {
+        "Revolve sides": 128
+      }
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "hole",
+      "object": "<_bpy_types.Object>thumbstick cap hole",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "NODES",
+      "name": "offset",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Offset": [0.0, 0.0, 5.4]
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "Test movement",
+      "show_viewport": false,
+      "show_render": false,
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Rotation": [0.0, -23.0, 0.0]
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "rotate",
+      "show_render": false,
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Rotation": [-23.0, 0.0, 0.0]
+      }
+    },
+    {
+      "type": "MIRROR",
+      "name": "Mirror",
+      "show_render": false,
+      "show_in_editmode": false,
+      "mirror_object": "<_bpy_types.Object>Body"
+    },
+    {
+      "type": "NODES",
+      "name": "print bed",
+      "show_viewport": false,
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Rotation": [180.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "vertices": [
+    [-0.0, -4.0, 0.15],
+    [-0.0, -5.0, 6.65],
+    [-0.0, 0.0, 0.15],
+    [-0.0, -3.5, 1.15],
+    [-0.0, -3.5, 5.15],
+    [-0.0, -5.0, 8.85],
+    [-0.0, -4.7, 9.15],
+    [-0.0, 0.0, 9.15]
+  ],
+  "edges": [
+    [2, 0],
+    [4, 1],
+    [0, 3],
+    [3, 4],
+    [1, 5],
+    [6, 7],
+    [5, 6],
+    [2, 7]
+  ],
+  "polygons": [
+    [0, 3, 4, 1, 5, 6, 7, 2]
+  ]
+}

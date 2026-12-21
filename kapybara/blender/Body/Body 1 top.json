@@ -1,0 +1,110 @@
+{
+  "type": "MESH",
+  "location": [0.0, 0.0, 0.0],
+  "rotation": [0.0, 0.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": false,
+  "hide_render": false,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "cut",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 100.0,
+        "Height": 250.0,
+        "Depth": 50.0
+      }
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "body",
+      "object": "<_bpy_types.Object>Body",
+      "operation": "INTERSECT",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "batt cav",
+      "object": "<_bpy_types.Object>battery 14430 cav",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "stick cav",
+      "object": "<_bpy_types.Object>thumbstick case cav 1",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "stick cav 2",
+      "object": "<_bpy_types.Object>thumbstick case cav 2",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "stick cav 3",
+      "object": "<_bpy_types.Object>thumbstick case cav 3",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "stick hole",
+      "object": "<_bpy_types.Object>thumbstick case hole",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "enc cav",
+      "object": "<_bpy_types.Object>encoder cav",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "select cav",
+      "object": "<_bpy_types.Object>select cav",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "wheel cav",
+      "object": "<_bpy_types.Object>wheel cav",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "bold shroud",
+      "object": "<_bpy_types.Object>fastener bolt shroud",
+      "operation": "UNION",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "fastener bolt",
+      "object": "<_bpy_types.Object>fastener bolt hole",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "led",
+      "object": "<_bpy_types.Object>LED holes",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "marmota cav",
+      "object": "<_bpy_types.Object>marmota cav",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "encoder solder",
+      "object": "<_bpy_types.Object>encoder solder cav",
+      "solver": "MANIFOLD"
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

@@ -1,0 +1,23 @@
+{
+  "type": "MESH",
+  "location": [0.0, 0.0, -10.0],
+  "rotation": [0.0, 0.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "hide_render": true,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "CSG_cuboid",
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 40.0,
+        "Height": 40.0,
+        "Depth": 13.5
+      }
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

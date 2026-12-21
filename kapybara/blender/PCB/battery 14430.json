@@ -1,0 +1,39 @@
+{
+  "type": "MESH",
+  "location": [-7.1, -64.0, 7.5],
+  "rotation": [-90.0, 0.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "hide_render": true,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "CSG_cylinder",
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 32,
+        "Radius": 7.05,
+        "Depth": 45.0
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "CSG_cylinder.001",
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 32,
+        "Radius": 3.0,
+        "Depth": 1.0,
+        "Offset": [0.0, 0.0, 45.0]
+      }
+    },
+    {
+      "type": "MIRROR",
+      "name": "Mirror",
+      "mirror_object": "<_bpy_types.Object>Body mirror"
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

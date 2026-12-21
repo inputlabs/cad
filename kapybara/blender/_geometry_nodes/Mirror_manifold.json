@@ -1,0 +1,388 @@
+{
+  "bl_idname": "GeometryNodeTree",
+  "interface": [
+    {
+      "name": "Geometry",
+      "in_out": "OUTPUT",
+      "socket_type": "NodeSocketGeometry",
+      "subtype": null
+    },
+    {
+      "name": "Geometry",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketGeometry",
+      "subtype": null
+    },
+    {
+      "name": "X",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "subtype": null
+    },
+    {
+      "name": "Y",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "subtype": null
+    },
+    {
+      "name": "Z",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "subtype": null
+    },
+    {
+      "name": "Invert",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketBool",
+      "subtype": null
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Group Input",
+      "bl_idname": "NodeGroupInput",
+      "location": [-941.078, 77.842],
+      "mute": false,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Group Output",
+      "bl_idname": "NodeGroupOutput",
+      "location": [1083.91, 22.503],
+      "mute": false,
+      "is_active_output": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Transform Geometry",
+      "bl_idname": "GeometryNodeTransform",
+      "location": [485.32, 280.042],
+      "mute": false,
+      "inputs": {
+        "Mode": "Components",
+        "Rotation": [0.0, 0.0, 0.0]
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Mesh Boolean",
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "location": [846.553, 98.993],
+      "mute": false,
+      "operation": "UNION",
+      "solver": "MANIFOLD",
+      "inputs": {
+        "Self Intersection": false,
+        "Hole Tolerant": false
+      },
+      "outputs": {
+        "Intersecting Edges": false
+      }
+    },
+    {
+      "name": "Flip Faces",
+      "bl_idname": "GeometryNodeFlipFaces",
+      "location": [684.665, 81.463],
+      "mute": false,
+      "inputs": {
+        "Selection": true
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Bounding Box",
+      "bl_idname": "GeometryNodeBoundBox",
+      "location": [-711.945, -315.71],
+      "mute": false,
+      "inputs": {
+        "Use Radius": false
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Separate XYZ",
+      "bl_idname": "ShaderNodeSeparateXYZ",
+      "location": [-362.747, -321.268],
+      "mute": false,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Combine XYZ",
+      "bl_idname": "ShaderNodeCombineXYZ",
+      "location": [106.848, -144.181],
+      "mute": false,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Vector Math",
+      "bl_idname": "ShaderNodeVectorMath",
+      "location": [-532.701, -313.083],
+      "mute": false,
+      "operation": "SUBTRACT",
+      "inputs": {
+        "Vector_002": [0.0, 0.0, 0.0],
+        "Scale": 1.0
+      },
+      "outputs": {
+        "Value": 0.0
+      }
+    },
+    {
+      "name": "Group",
+      "bl_idname": "GeometryNodeGroup",
+      "location": [-74.058, -74.484],
+      "mute": false,
+      "node_tree": "<bpy.types.GeometryNodeTree>Mirror_manifold__axis",
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Group.001",
+      "bl_idname": "GeometryNodeGroup",
+      "location": [-76.1, -212.524],
+      "mute": false,
+      "node_tree": "<bpy.types.GeometryNodeTree>Mirror_manifold__axis",
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Group.002",
+      "bl_idname": "GeometryNodeGroup",
+      "location": [-73.756, -348.554],
+      "mute": false,
+      "node_tree": "<bpy.types.GeometryNodeTree>Mirror_manifold__axis",
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Switch",
+      "bl_idname": "GeometryNodeSwitch",
+      "location": [-80.583, -502.068],
+      "mute": false,
+      "input_type": "FLOAT",
+      "inputs": {
+        "False": 1.0,
+        "True": -1.0
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Switch.001",
+      "bl_idname": "GeometryNodeSwitch",
+      "location": [-80.583, -659.227],
+      "mute": false,
+      "input_type": "FLOAT",
+      "inputs": {
+        "False": 1.0,
+        "True": -1.0
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Switch.002",
+      "bl_idname": "GeometryNodeSwitch",
+      "location": [-82.981, -821.184],
+      "mute": false,
+      "input_type": "FLOAT",
+      "inputs": {
+        "False": 1.0,
+        "True": -1.0
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Combine XYZ.001",
+      "bl_idname": "ShaderNodeCombineXYZ",
+      "location": [129.258, -628.606],
+      "mute": false,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Switch.003",
+      "bl_idname": "GeometryNodeSwitch",
+      "location": [287.029, 217.194],
+      "mute": false,
+      "input_type": "VECTOR",
+      "inputs": {
+        "False": [0.0, 0.0, 0.0]
+      },
+      "outputs": {}
+    }
+  ],
+  "links": [
+    {
+      "from_node": "Group Input",
+      "to_node": "Transform Geometry",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Transform Geometry",
+      "to_node": "Flip Faces",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Flip Faces",
+      "to_node": "Mesh Boolean",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Mesh Boolean",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Bounding Box",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Mesh Boolean",
+      "to_node": "Group Output",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Bounding Box",
+      "to_node": "Vector Math",
+      "from_socket": 2,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Bounding Box",
+      "to_node": "Vector Math",
+      "from_socket": 1,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Vector Math",
+      "to_node": "Separate XYZ",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Separate XYZ",
+      "to_node": "Group",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group",
+      "from_socket": 1,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group",
+      "to_node": "Combine XYZ",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group.001",
+      "from_socket": 2,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Separate XYZ",
+      "to_node": "Group.001",
+      "from_socket": 1,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group.001",
+      "to_node": "Combine XYZ",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Group.002",
+      "from_socket": 3,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Separate XYZ",
+      "to_node": "Group.002",
+      "from_socket": 2,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group.002",
+      "to_node": "Combine XYZ",
+      "from_socket": 0,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Switch",
+      "from_socket": 1,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Switch.001",
+      "from_socket": 2,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Switch.002",
+      "from_socket": 3,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Switch",
+      "to_node": "Combine XYZ.001",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Switch.001",
+      "to_node": "Combine XYZ.001",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Switch.002",
+      "to_node": "Combine XYZ.001",
+      "from_socket": 0,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Combine XYZ.001",
+      "to_node": "Transform Geometry",
+      "from_socket": 0,
+      "to_socket": 4
+    },
+    {
+      "from_node": "Combine XYZ",
+      "to_node": "Switch.003",
+      "from_socket": 0,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Switch.003",
+      "from_socket": 4,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Switch.003",
+      "to_node": "Transform Geometry",
+      "from_socket": 0,
+      "to_socket": 2
+    }
+  ]
+}

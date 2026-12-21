@@ -1,0 +1,37 @@
+{
+  "type": "MESH",
+  "location": [0.0, 0.0, 0.0],
+  "rotation": [0.0, 0.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "hide_render": true,
+  "modifiers": [
+    {
+      "type": "SOLIDIFY",
+      "name": "Solidify",
+      "show_in_editmode": false,
+      "thickness": 16.5,
+      "offset": 0.0,
+      "use_even_offset": true
+    }
+  ],
+  "vertices": [
+    [0.0, -9.0, -1.0],
+    [0.0, -9.0, 16.0],
+    [0.0, 6.0, -1.0],
+    [0.0, 6.0, 16.0],
+    [0.0, 1.0, 21.0],
+    [0.0, -4.0, 21.0]
+  ],
+  "edges": [
+    [3, 2],
+    [0, 2],
+    [5, 1],
+    [1, 0],
+    [3, 4],
+    [4, 5]
+  ],
+  "polygons": [
+    [2, 0, 1, 5, 4, 3]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "type": "MESH",
+  "location": [-30.0, -10.0, -6.0],
+  "rotation": [0.0, 90.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "hide_render": true,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "Wide cylinder",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 32,
+        "Radius": 2.418,
+        "Depth": 17.4
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "Thin cylinder",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 32,
+        "Radius": 1.31,
+        "Depth": 30.0
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "Mirror",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Mirror_manifold",
+      "node_values": {
+        "Z": true,
+        "Invert": true
+      }
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

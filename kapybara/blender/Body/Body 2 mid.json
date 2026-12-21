@@ -1,0 +1,38 @@
+{
+  "type": "MESH",
+  "location": [0.0, 0.0, 0.0],
+  "rotation": [0.0, 0.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": false,
+  "hide_render": false,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "cut",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 100.0,
+        "Height": 250.0,
+        "Depth": 1.6,
+        "Center": -1.0
+      }
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "body",
+      "object": "<_bpy_types.Object>Body",
+      "operation": "INTERSECT",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "Boolean",
+      "object": "<_bpy_types.Object>PCB bracket cut",
+      "solver": "MANIFOLD"
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

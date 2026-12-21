@@ -1,0 +1,47 @@
+{
+  "type": "MESH",
+  "location": [0.0, -1.564, 16.0],
+  "rotation": [0.0, 90.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": false,
+  "hide_render": false,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "star",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_star",
+      "node_values": {
+        "Star sides": 24,
+        "Radius outer": 10.75,
+        "Radius inner": 10.25,
+        "Depth": 6.75,
+        "Center": 0.0,
+        "Bool mode": 2
+      }
+    },
+    {
+      "type": "BEVEL",
+      "name": "Bevel",
+      "show_in_editmode": false,
+      "width": 0.75,
+      "width_pct": 0.75,
+      "angle_limit": 1.047198
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "core cav",
+      "object": "<_bpy_types.Object>3 wheel core cav",
+      "solver": "MANIFOLD"
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "core float",
+      "object": "<_bpy_types.Object>4 wheel core float",
+      "solver": "MANIFOLD"
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

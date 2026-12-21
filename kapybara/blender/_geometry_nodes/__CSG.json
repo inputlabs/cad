@@ -1,0 +1,464 @@
+{
+  "bl_idname": "GeometryNodeTree",
+  "interface": [
+    {
+      "name": "Output",
+      "in_out": "OUTPUT",
+      "socket_type": "NodeSocketGeometry",
+      "subtype": null
+    },
+    {
+      "name": "Geometry parent",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketGeometry",
+      "subtype": null
+    },
+    {
+      "name": "Geometry new",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketGeometry",
+      "subtype": null
+    },
+    {
+      "name": "Depth",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "subtype": "NONE"
+    },
+    {
+      "name": "Offset",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketVector",
+      "subtype": "NONE"
+    },
+    {
+      "name": "Rotate",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketRotation",
+      "subtype": null
+    },
+    {
+      "name": "Center",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketFloat",
+      "subtype": "NONE",
+      "default_value": 1.0
+    },
+    {
+      "name": "Bool mode",
+      "in_out": "INPUT",
+      "socket_type": "NodeSocketInt",
+      "subtype": "NONE"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Transform Geometry",
+      "bl_idname": "GeometryNodeTransform",
+      "location": [194.982, 159.861],
+      "mute": false,
+      "inputs": {
+        "Mode": "Components",
+        "Scale": [1.0, 1.0, 1.0]
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Switch.001",
+      "bl_idname": "GeometryNodeSwitch",
+      "location": [796.861, 99.207],
+      "mute": false,
+      "input_type": "GEOMETRY",
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Domain Size",
+      "bl_idname": "GeometryNodeAttributeDomainSize",
+      "location": [427.794, 403.101],
+      "mute": false,
+      "component": "MESH",
+      "inputs": {},
+      "outputs": {
+        "Point Count": 0,
+        "Edge Count": 0,
+        "Face Corner Count": 0,
+        "Spline Count": 0,
+        "Instance Count": 0,
+        "Layer Count": 0
+      }
+    },
+    {
+      "name": "Compare",
+      "bl_idname": "FunctionNodeCompare",
+      "location": [621.012, 192.868],
+      "mute": false,
+      "operation": "GREATER_THAN",
+      "data_type": "INT",
+      "mode": "ELEMENT",
+      "inputs": {
+        "B": 0
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Mesh Boolean",
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "location": [414.708, 43.457],
+      "mute": false,
+      "operation": "UNION",
+      "solver": "MANIFOLD",
+      "inputs": {
+        "Self Intersection": false,
+        "Hole Tolerant": false
+      },
+      "outputs": {
+        "Intersecting Edges": false
+      }
+    },
+    {
+      "name": "Mesh Boolean.001",
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "location": [413.45, -130.064],
+      "mute": false,
+      "operation": "DIFFERENCE",
+      "solver": "MANIFOLD",
+      "inputs": {
+        "Self Intersection": false,
+        "Hole Tolerant": false
+      },
+      "outputs": {
+        "Intersecting Edges": false
+      }
+    },
+    {
+      "name": "Group Output",
+      "bl_idname": "NodeGroupOutput",
+      "location": [1131.246, 58.452],
+      "mute": false,
+      "is_active_output": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Group Input",
+      "bl_idname": "NodeGroupInput",
+      "location": [-938.029, 46.395],
+      "mute": false,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Set Shade Smooth",
+      "bl_idname": "GeometryNodeSetShadeSmooth",
+      "location": [958.785, 83.903],
+      "mute": false,
+      "domain": "FACE",
+      "inputs": {
+        "Selection": true,
+        "Shade Smooth": false
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Math",
+      "bl_idname": "ShaderNodeMath",
+      "location": [-578.688, -431.52],
+      "mute": false,
+      "operation": "MULTIPLY",
+      "use_clamp": false,
+      "inputs": {
+        "Value_001": 0.5,
+        "Value_002": 0.5
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Math.001",
+      "bl_idname": "ShaderNodeMath",
+      "location": [-579.914, -260.998],
+      "mute": false,
+      "operation": "ADD",
+      "use_clamp": false,
+      "inputs": {
+        "Value_001": -1.0,
+        "Value_002": 0.5
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Math.002",
+      "bl_idname": "ShaderNodeMath",
+      "location": [-400.862, -313.626],
+      "mute": false,
+      "operation": "MULTIPLY",
+      "use_clamp": false,
+      "inputs": {
+        "Value_002": 0.5
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Combine XYZ",
+      "bl_idname": "ShaderNodeCombineXYZ",
+      "location": [-238.146, -307.731],
+      "mute": false,
+      "inputs": {
+        "X": 0.0,
+        "Y": 0.0
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Transform Geometry.001",
+      "bl_idname": "GeometryNodeTransform",
+      "location": [-46.941, 389.754],
+      "mute": false,
+      "inputs": {
+        "Mode": "Components",
+        "Rotation": [0.0, 0.0, 0.0],
+        "Scale": [1.0, 1.0, 1.0]
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Clamp",
+      "bl_idname": "ShaderNodeClamp",
+      "location": [-741.026, -262.58],
+      "mute": false,
+      "clamp_type": "MINMAX",
+      "inputs": {
+        "Min": -1.0,
+        "Max": 1.0
+      },
+      "outputs": {}
+    },
+    {
+      "name": "Mesh Boolean.002",
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "location": [417.579, -481.627],
+      "mute": false,
+      "operation": "INTERSECT",
+      "solver": "MANIFOLD",
+      "inputs": {
+        "Self Intersection": false,
+        "Hole Tolerant": false
+      },
+      "outputs": {
+        "Intersecting Edges": false
+      }
+    },
+    {
+      "name": "Index Switch",
+      "bl_idname": "GeometryNodeIndexSwitch",
+      "location": [618.647, -32.236],
+      "mute": false,
+      "data_type": "GEOMETRY",
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "name": "Mesh Boolean.003",
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "location": [414.899, -305.427],
+      "mute": false,
+      "operation": "DIFFERENCE",
+      "solver": "MANIFOLD",
+      "inputs": {
+        "Self Intersection": false,
+        "Hole Tolerant": false
+      },
+      "outputs": {
+        "Intersecting Edges": false
+      }
+    }
+  ],
+  "links": [
+    {
+      "from_node": "Compare",
+      "to_node": "Switch.001",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Domain Size",
+      "to_node": "Compare",
+      "from_socket": 2,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Transform Geometry",
+      "to_node": "Switch.001",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Transform Geometry",
+      "to_node": "Mesh Boolean.001",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Transform Geometry",
+      "to_node": "Mesh Boolean",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Set Shade Smooth",
+      "to_node": "Group Output",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Transform Geometry",
+      "from_socket": 4,
+      "to_socket": 3
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Domain Size",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Mesh Boolean",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Mesh Boolean.001",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Switch.001",
+      "to_node": "Set Shade Smooth",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Math",
+      "from_socket": 2,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Math.002",
+      "to_node": "Combine XYZ",
+      "from_socket": 0,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Transform Geometry",
+      "from_socket": 3,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Combine XYZ",
+      "to_node": "Transform Geometry.001",
+      "from_socket": 0,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Transform Geometry.001",
+      "to_node": "Transform Geometry",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Clamp",
+      "from_socket": 5,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Clamp",
+      "to_node": "Math.001",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Math",
+      "to_node": "Math.002",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Math.001",
+      "to_node": "Math.002",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Mesh Boolean",
+      "to_node": "Index Switch",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Mesh Boolean.001",
+      "to_node": "Index Switch",
+      "from_socket": 0,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Index Switch",
+      "to_node": "Switch.001",
+      "from_socket": 0,
+      "to_socket": 2
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Index Switch",
+      "from_socket": 6,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Mesh Boolean.002",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Transform Geometry",
+      "to_node": "Mesh Boolean.002",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Mesh Boolean.003",
+      "from_socket": 0,
+      "to_socket": 1
+    },
+    {
+      "from_node": "Transform Geometry",
+      "to_node": "Mesh Boolean.003",
+      "from_socket": 0,
+      "to_socket": 0
+    },
+    {
+      "from_node": "Mesh Boolean.003",
+      "to_node": "Index Switch",
+      "from_socket": 0,
+      "to_socket": 3
+    },
+    {
+      "from_node": "Mesh Boolean.002",
+      "to_node": "Index Switch",
+      "from_socket": 0,
+      "to_socket": 4
+    },
+    {
+      "from_node": "Group Input",
+      "to_node": "Transform Geometry.001",
+      "from_socket": 1,
+      "to_socket": 0
+    }
+  ]
+}

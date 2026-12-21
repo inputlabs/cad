@@ -1,0 +1,44 @@
+{
+  "type": "MESH",
+  "location": [0.0, -16.0, -5.0],
+  "rotation": [0.0, 0.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "hide_render": true,
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "Cavity",
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 6,
+        "Radius": 3.2,
+        "Depth": 2.5,
+        "Center": -1.0
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "Side opening",
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 8.6,
+        "Height": 5.54,
+        "Depth": 2.5,
+        "Offset": [-3.2, 0.0, 0.0],
+        "Center": -1.0
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "Rotate",
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Rotation": [0.0, 0.0, 30.0]
+      }
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}

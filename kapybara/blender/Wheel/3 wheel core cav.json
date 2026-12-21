@@ -1,0 +1,154 @@
+{
+  "type": "MESH",
+  "location": [0.0, -1.564, 16.0],
+  "rotation": [0.0, 90.0, 0.0],
+  "scale": [1.0, 1.0, 1.0],
+  "hide_viewport": true,
+  "hide_render": true,
+  "drivers": [
+    {
+      "expression": "-wheel_depth / 2",
+      "data_path": "modifiers[\"Transform\"].properties.inputs.Socket_2.value",
+      "array_index": 2,
+      "variables": {
+        "wheel_depth": {
+          "object": "<_bpy_types.Object>1 wheel",
+          "data_path": "modifiers[\"star\"].properties.inputs.Socket_5.value"
+        }
+      }
+    },
+    {
+      "expression": "shaft_radius / (2/sqrt(3))",
+      "data_path": "modifiers[\"cut\"].properties.inputs.Socket_5.value",
+      "array_index": 0,
+      "variables": {
+        "shaft_radius": {
+          "object": "<_bpy_types.Object>2 wheel core",
+          "data_path": "modifiers[\"hex shaft\"].properties.inputs.Socket_3.value"
+        }
+      }
+    },
+    {
+      "expression": "value",
+      "data_path": "modifiers[\"main slot\"].properties.inputs.Socket_4.value",
+      "variables": {
+        "value": {
+          "object": "<_bpy_types.Object>2 wheel core",
+          "data_path": "modifiers[\"core\"].properties.inputs.Socket_4.value"
+        }
+      }
+    },
+    {
+      "expression": "value",
+      "data_path": "modifiers[\"diamond\"].properties.inputs.Socket_4.value",
+      "variables": {
+        "value": {
+          "object": "<_bpy_types.Object>2 wheel core",
+          "data_path": "modifiers[\"core\"].properties.inputs.Socket_4.value"
+        }
+      }
+    },
+    {
+      "expression": "value",
+      "data_path": "modifiers[\"stopper\"].properties.inputs.Socket_3.value",
+      "variables": {
+        "value": {
+          "object": "<_bpy_types.Object>3 wheel core cav",
+          "data_path": "modifiers[\"stopper\"].properties.inputs.Socket_2.value"
+        }
+      }
+    }
+  ],
+  "modifiers": [
+    {
+      "type": "NODES",
+      "name": "stopper",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 10.3,
+        "Height": 10.3,
+        "Depth": 20.0,
+        "Center": 0.0
+      }
+    },
+    {
+      "type": "SOLIDIFY",
+      "name": "Solidify",
+      "show_in_editmode": false,
+      "thickness": 0.8,
+      "use_even_offset": true
+    },
+    {
+      "type": "NODES",
+      "name": "Rotate",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Rotation": [0.0, 0.0, 45.0]
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "main slot",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 64,
+        "Radius": 6.1,
+        "Depth": 4.0,
+        "Bool mode": 2
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "cut",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 20.0,
+        "Height": 20.0,
+        "Depth": 20.0,
+        "Offset": [0.887676, 0.0, 0.0],
+        "Rotate": [0.0, 90.0, 0.0],
+        "Bool mode": 1
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "diamond",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cuboid",
+      "node_values": {
+        "Width": 6.0,
+        "Height": 6.0,
+        "Depth": 4.0,
+        "Rotate": [0.0, 0.0, 45.0]
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "Transform",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>Transform",
+      "node_values": {
+        "Offset": [0.0, 0.0, -3.375]
+      }
+    },
+    {
+      "type": "NODES",
+      "name": "center hole",
+      "show_in_editmode": false,
+      "node_group": "<bpy.types.GeometryNodeTree>CSG_cylinder",
+      "node_values": {
+        "Circle sides": 128,
+        "Radius": 1.65,
+        "Depth": 10.0,
+        "Center": 0.0
+      }
+    }
+  ],
+  "vertices": [],
+  "edges": [],
+  "polygons": []
+}
